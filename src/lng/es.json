@@ -1,42 +1,98 @@
 {
-  "navbar": {
-    "tab1": "Inicio",
-    "tab2": "Proyectos",
-    "tab3": "Contacto"
+  "nav": {
+    "chat": "Pregúntale a mi CV",
+    "proyectos": "Proyectos",
+    "trayectoria": "Trayectoria",
+    "stack": "Stack",
+    "contacto": "Contacto",
+    "tema": "Cambiar tema",
+    "idioma": "English"
+  },
+  "hero": {
+    "etiqueta": "AI Engineer · Dataknow · Bogotá",
+    "rol": "Agentes de IA, MCP y RAG en Azure",
+    "texto": "Diseño, despliego y opero soluciones de IA generativa en producción para empresas de seguros, servicios públicos, salud y banca. Llevo los agentes de la prueba de concepto a producción con CI/CD, infraestructura como código y observabilidad.",
+    "preguntar": "Pregúntale a mi CV",
+    "descargar": "Descargar CV"
+  },
+  "chat": {
+    "etiqueta": "Demo en vivo",
+    "titulo": "Pregúntale a mi CV",
+    "subtitulo": "Un agente de IA que responde sobre mi experiencia. Pregunta lo que quieras saber de mi perfil.",
+    "bienvenida": "Hola 👋 Soy el asistente del portafolio de Olmeiro. Pregúntame por su experiencia, sus proyectos o su stack.",
+    "sugerencias": [
+      "¿Qué experiencia tiene con MCP?",
+      "¿Qué ha llevado a producción?",
+      "¿Qué hizo en el sector seguros?",
+      "¿Qué certificaciones tiene?"
+    ],
+    "placeholder": "Escribe tu pregunta…",
+    "enviar": "Enviar",
+    "pensando": "Pensando",
+    "consultando": "Consultando",
+    "herramientas": {
+      "buscar_proyectos": "proyectos",
+      "ver_habilidades": "habilidades",
+      "ver_formacion": "formación",
+      "ver_contacto": "contacto"
+    },
+    "respondidoPor": "Respondió",
+    "reiniciar": "Nueva conversación",
+    "aviso": "Respuestas generadas por IA a partir de mi hoja de vida; pueden tener errores.",
+    "limiteSesion": "Llegaste al límite de preguntas de esta conversación. Puedes descargar mi CV o escribirme.",
+    "errores": {
+      "limite": "Hiciste muchas preguntas seguidas. Intenta de nuevo en unos minutos.",
+      "sin_configurar": "El chat todavía no está configurado. Mientras tanto, puedes descargar mi CV.",
+      "proveedores": "Los modelos no están disponibles en este momento. Intenta más tarde o descarga mi CV.",
+      "entrada": "No pude procesar el mensaje. Intenta reformularlo.",
+      "red": "No hubo conexión con el servidor. Intenta de nuevo."
+    }
+  },
+  "comoFunciona": {
+    "titulo": "Cómo está hecho",
+    "texto": "Un agente en LangGraph JS que corre en una función serverless de Vercel. El modelo decide qué herramienta consultar (proyectos, habilidades, formación o contacto) y redacta la respuesta solo con esos datos.",
+    "modelos": "Usa NVIDIA Nemotron y, si no está disponible, cambia solo a Groq.",
+    "codigo": "Ver el código"
+  },
+  "resultados": {
+    "etiqueta": "Resultados"
+  },
+  "proyectos": {
+    "etiqueta": "Proyectos",
+    "titulo": "Lo que he construido",
+    "subtitulo": "Por confidencialidad, en los proyectos profesionales el cliente se describe por su sector.",
+    "profesionales": "Profesionales",
+    "personales": "Personales"
+  },
+  "trayectoria": {
+    "etiqueta": "Trayectoria",
+    "titulo": "AI Engineer en Dataknow",
+    "periodo": "2023 – hoy",
+    "formacion": "Formación y certificaciones"
+  },
+  "stack": {
+    "etiqueta": "Stack",
+    "titulo": "Tecnologías con las que trabajo"
+  },
+  "contacto": {
+    "etiqueta": "Contacto",
+    "titulo": "¡Trabajemos juntos!",
+    "texto": "Si tienes un reto con IA generativa o agentes, escríbeme o llena el formulario.",
+    "nombre": "Nombre",
+    "correo": "Correo electrónico",
+    "telefono": "Número de contacto",
+    "mensaje": "Mensaje",
+    "enviar": "Enviar",
+    "ok": "¡Gracias! Te responderé pronto.",
+    "error": "No se pudo enviar. Intenta de nuevo o escríbeme al correo.",
+    "validaciones": {
+      "nombre": "Escribe nombre y apellido, solo letras.",
+      "correo": "El correo no es válido.",
+      "telefono": "Escribe un número de 10 dígitos.",
+      "mensaje": "Escribe un mensaje."
+    }
   },
   "footer": {
-    "portfolio": "Portafolio"
-  },
-  "home": {
-    "role": "AI Engineer · Agentes de IA, MCP y RAG en Azure",
-    "company": "AI Engineer en Dataknow desde 2023",
-    "stack": "Tecnologías",
-    "paragraph1": "Diseño, despliego y opero soluciones de IA generativa en producción para empresas de seguros, servicios públicos, salud y banca. Construyo sistemas multiagente con LangGraph, servidores MCP y arquitecturas RAG sobre Azure, y los llevo de la prueba de concepto a producción con CI/CD, infraestructura como código y observabilidad.",
-    "paragraph2": "Soy economista y tecnólogo en Desarrollo de Software, con base en ingeniería de datos (Databricks, PySpark, ETL). Si tienes un reto con IA generativa o agentes, hablemos.",
-    "highlightsTitle": "Resultados",
-    "highlights": [
-      { "value": "1,2 M", "label": "solicitudes al mes atiende en WhatsApp un asistente multiagente en el que trabajo" },
-      { "value": "3", "label": "servidores MCP que dan a agentes de IA acceso al conocimiento de una aseguradora" },
-      { "value": "14", "label": "proyectos de IA y datos desde 2023, en Colombia, Perú y Ecuador" }
-    ],
-    "btnDownload": "Descargar CV",
-    "btnProjects": "Ver proyectos"
-  },
-  "projects": {
-    "title": "Proyectos",
-    "subtitle": "Por confidencialidad, en los proyectos profesionales el cliente se describe por su sector.",
-    "professional": "Profesional",
-    "personal": "Personal",
-    "technologies": "Tecnologías"
-  },
-  "contact": {
-    "title": "¡Trabajemos juntos!",
-    "paragraph": "Si quieres ponerte en contacto conmigo, escríbeme o llena el siguiente formulario.",
-    "footer": "Espero saber de ti.",
-    "name": "Nombre",
-    "email": "Correo electrónico",
-    "phone": "Número de contacto",
-    "message": "Mensaje",
-    "btnForm": "Enviar"
+    "hecho": "Hecho con React, Tailwind, LangGraph JS y Vercel."
   }
 }

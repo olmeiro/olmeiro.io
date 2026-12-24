@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Olmeiro Orozco · AI Engineer</title>
-    <meta name="description" content="Olmeiro Orozco, AI Engineer en Dataknow. Agentes de IA, servidores MCP y arquitecturas RAG en Azure, de la prueba de concepto a producción." />
+    <meta name="description" content="Olmeiro Orozco, AI Engineer. Agentes de IA, servidores MCP y arquitecturas RAG en Azure, de la prueba de concepto a producción. Pregúntale a su CV con un agente de IA." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://olmeiro-io.vercel.app/" />
     <meta property="og:title" content="Olmeiro Orozco · AI Engineer" />
@@ -13,8 +13,13 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Advent+Pro:wght@200;700;800&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <script>
+      // Tema antes de pintar, para evitar el destello: oscuro por defecto.
+      if (localStorage.theme === 'light') document.documentElement.classList.remove('dark')
+    </script>
   </head>
   <body>
     <div id="root"></div>

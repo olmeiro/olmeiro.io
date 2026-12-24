@@ -1,34 +1,20 @@
 import { useTranslation } from 'react-i18next'
 import { FaLinkedin, FaGithub } from 'react-icons/fa'
+import { MdOutlineMail } from 'react-icons/md'
+import { persona } from '../../data/perfil'
 
 export const Footer = () => {
   const { t } = useTranslation()
   return (
-    <div className="w-full flex flex-col justify-center items-center  p-2 md:flex-row   bg-slate-300">
-      <div className="w-1/4 flex justify-center">
-        <p className=" font-advent font-semibold">{t('footer.portfolio')}</p>
+    <footer className="border-t border-slate-200 dark:border-white/10">
+      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-4 py-6 text-sm text-slate-500 md:flex-row">
+        <p>© {new Date().getFullYear()} {persona.nombre} · {t('footer.hecho')}</p>
+        <div className="flex gap-4 text-lg">
+          <a href={persona.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn" className="hover:text-brand-500"><FaLinkedin /></a>
+          <a href={persona.github} target="_blank" rel="noreferrer" aria-label="GitHub" className="hover:text-brand-500"><FaGithub /></a>
+          <a href={`mailto:${persona.correo}`} aria-label="Email" className="hover:text-brand-500"><MdOutlineMail /></a>
+        </div>
       </div>
-      <div className="w-1/4 flex flex-row justify-center">
-        <p className="font-advent font-bold">&copy; Olmeiro Orozco {new Date().getFullYear()}</p>
-      </div>
-      <div className="w-1/4 flex flex-row justify-center m-2">
-        <a
-          href={'https://www.linkedin.com/in/olmeiro-orozco-ortiz-694b551a7/'}
-          target="_blank"
-          rel="noreferrer"
-          className="w-8"
-        >
-          <FaLinkedin />
-        </a>
-        <a
-          href={'https://github.com/olmeiro'}
-          target="_blank"
-          rel="noreferrer"
-          className="w-8"
-        >
-          <FaGithub />
-        </a>
-      </div>
-    </div>
+    </footer>
   )
 }
