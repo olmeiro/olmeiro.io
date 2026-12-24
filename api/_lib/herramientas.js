@@ -20,10 +20,14 @@ export const crearHerramientas = (lng) => [
   tool(
     async ({ consulta, tecnologia, anio }) => {
       let lista = proyectos
+      let nota
       if (anio) lista = lista.filter((p) => p.anio === anio)
       if (tecnologia) {
         const t = sinTildes(tecnologia)
-        lista = lista.filter((p) => p.tecnologias.some((x) => sinTildes(x).includes(t)))
+        const conTecnologia = lista.filter((p) => p.tecnologias.some((x) => sinTildes(x).includes(t)))
+        // Si el nombre no coincide exactamente, se busca como texto libre.
+        if (conTecnologia.length) lista = conTecnologia
+        else consulta = [consulta, tecnologia].filter(Boolean).join(' ')
       }
       if (consulta) {
         const palabras = sinTildes(consulta).split(/\W+/).filter((w) => w.length > 2)
@@ -32,9 +36,10 @@ export const crearHerramientas = (lng) => [
           return palabras.filter((w) => texto.includes(w)).length
         }
         const conPuntaje = lista.map((p) => [p, puntaje(p)]).filter(([, s]) => s > 0).sort((a, b) => b[1] - a[1])
-        lista = conPuntaje.length ? conPuntaje.map(([p]) => p) : lista
+        if (conPuntaje.length) lista = conPuntaje.map(([p]) => p)
+        else nota = 'Ningún proyecto coincide con la búsqueda; esta es la lista general.'
       }
-      return JSON.stringify({ total: lista.length, proyectos: lista.slice(0, 6).map((p) => resumenProyecto(p, lng)) })
+      return JSON.stringify({ nota, total: lista.length, proyectos: lista.slice(0, 6).map((p) => resumenProyecto(p, lng)) })
     },
     {
       name: 'buscar_proyectos',
