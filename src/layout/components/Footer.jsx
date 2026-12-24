@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { FaTwitter, FaLinkedin, FaGithub } from 'react-icons/fa'
+import { FaLinkedin, FaGithub } from 'react-icons/fa'
 
 export const Footer = () => {
   const { t } = useTranslation()
@@ -19,14 +19,6 @@ export const Footer = () => {
           className="w-8"
         >
           <FaLinkedin />
-        </a>
-        <a
-          href={'https://twitter.com/Olmeiro_orozco'}
-          target="_blank"
-          rel="noreferrer"
-          className="w-8"
-        >
-          <FaTwitter />
         </a>
         <a
           href={'https://github.com/olmeiro'}
