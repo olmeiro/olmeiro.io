@@ -51,14 +51,14 @@ export const ChatAgente = () => {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           idioma: i18n.language === 'en' ? 'en' : 'es',
-          mensajes: historial.map(({ rol, texto }) => ({ rol, texto }))
+          mensajes: historial.map(({ rol, texto, firma }) => ({ rol, texto, firma }))
         })
       })
       if (!respuesta.body) throw new Error('sin cuerpo')
       for await (const evento of leerEventos(respuesta)) {
         if (evento.tipo === 'texto') actualizarUltimo((m) => ({ texto: m.texto + evento.texto }))
         else if (evento.tipo === 'herramienta') actualizarUltimo((m) => ({ herramientas: [...m.herramientas, evento.nombre] }))
-        else if (evento.tipo === 'fin') actualizarUltimo(() => ({ proveedor: evento.proveedor, cargando: false }))
+        else if (evento.tipo === 'fin') actualizarUltimo(() => ({ proveedor: evento.proveedor, firma: evento.firma, cargando: false }))
         else if (evento.tipo === 'error') actualizarUltimo(() => ({ texto: t(`chat.errores.${evento.codigo}`), error: true, cargando: false }))
       }
     } catch {

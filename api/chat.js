@@ -1,18 +1,21 @@
 // Función serverless de Vercel: POST /api/chat
-// Entrada:  { idioma: 'es' | 'en', mensajes: [{ rol: 'user' | 'assistant', texto }] }
+// Entrada:  { idioma: 'es' | 'en', mensajes: [{ rol: 'user' | 'assistant', texto, firma? }] }
+//           `firma` acompaña a los turnos del asistente; sin una válida, se descartan (ver _lib/firma.js)
 // Salida:   NDJSON en streaming, una línea por evento:
 //   { "tipo": "texto", "texto": "..." }        fragmento de la respuesta
 //   { "tipo": "herramienta", "nombre": "..." } el agente consultó una herramienta
-//   { "tipo": "fin", "proveedor": "NVIDIA", "modelo": "..." }
+//   { "tipo": "fin", "proveedor": "NVIDIA", "modelo": "...", "firma": "..." }
 //   { "tipo": "error", "codigo": "..." }
 // Usa solo la API nativa de Node (statusCode, setHeader, write, end) para correr igual
 // en Vercel y en el servidor de desarrollo de Vite.
 import { HumanMessage, AIMessage, AIMessageChunk } from '@langchain/core/messages'
 import { crearAgente } from './_lib/agente.js'
+import { firmar, firmaValida } from './_lib/firma.js'
 
 export const config = { maxDuration: 60 }
 
 const MAX_MENSAJES = 10 // historial que se reenvía al modelo
+const MAX_RECIBIDOS = 40 // turnos que se revisan de lo que envía el navegador
 const MAX_CARACTERES = 600 // por mensaje del visitante
 const LIMITE_POR_IP = 25 // mensajes por ventana
 const VENTANA_MS = 15 * 60 * 1000
@@ -44,12 +47,17 @@ async function leerCuerpo (req) {
 
 function validar (cuerpo) {
   const idioma = cuerpo?.idioma === 'en' ? 'en' : 'es'
-  const mensajes = Array.isArray(cuerpo?.mensajes) ? cuerpo.mensajes.slice(-MAX_MENSAJES) : []
-  const limpios = mensajes
+  const mensajes = Array.isArray(cuerpo?.mensajes) ? cuerpo.mensajes.slice(-MAX_RECIBIDOS) : []
+  const turnos = mensajes
     .filter((m) => (m?.rol === 'user' || m?.rol === 'assistant') && typeof m.texto === 'string' && m.texto.trim())
+  const limpios = turnos
+    // Antes de recortar: la firma cubre la pregunta y la respuesta completas.
+    .filter((m, i, lista) => m.rol === 'user' || (lista[i - 1]?.rol === 'user' && firmaValida(lista[i - 1].texto, m.texto, m.firma)))
+    .slice(-MAX_MENSAJES)
     .map((m) => ({ rol: m.rol, texto: m.texto.trim().slice(0, m.rol === 'user' ? MAX_CARACTERES : 2000) }))
-  if (!limpios.length || limpios.at(-1).rol !== 'user') return null
-  return { idioma, mensajes: limpios }
+  if (turnos.at(-1)?.rol !== 'user') return null
+  // La pregunta sin recortar, que es la que el navegador reenviará en el siguiente turno.
+  return { idioma, mensajes: limpios, pregunta: turnos.at(-1).texto }
 }
 
 export default async function handler (req, res) {
@@ -95,6 +103,7 @@ export default async function handler (req, res) {
 
   try {
     let fin = { tipo: 'fin' }
+    let enviado = ''
     const stream = await agente.stream(
       { messages: historial },
       // Corta si el modelo pide herramientas en bucle (~4 idas y vueltas).
@@ -106,7 +115,10 @@ export default async function handler (req, res) {
         if (meta?.langgraph_node !== 'llm' || !AIMessageChunk.isInstance(fragmento)) continue
         if (fragmento.tool_call_chunks?.length) continue
         const texto = typeof fragmento.content === 'string' ? fragmento.content : fragmento.text
-        if (texto) enviar({ tipo: 'texto', texto })
+        if (texto) {
+          enviado += texto
+          enviar({ tipo: 'texto', texto })
+        }
       } else if (modo === 'updates') {
         const mensaje = datos.llm?.messages?.at(-1)
         if (mensaje?.tool_calls?.length) {
@@ -116,7 +128,7 @@ export default async function handler (req, res) {
         }
       }
     }
-    enviar(fin)
+    enviar({ ...fin, firma: firmar(entrada.pregunta, enviado) })
   } catch (err) {
     console.error('[chat] error:', err?.status ?? '', err?.message?.slice(0, 300))
     enviar({ tipo: 'error', codigo: 'proveedores' })

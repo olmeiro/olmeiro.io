@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test:chat": "node pruebas/chat-seguridad.mjs"
   },
   "dependencies": {
     "@emailjs/browser": "^3.7.0",
