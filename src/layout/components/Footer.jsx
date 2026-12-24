@@ -9,7 +9,7 @@ export const Footer = () => {
         <p className=" font-advent font-semibold">{t('footer.portfolio')}</p>
       </div>
       <div className="w-1/4 flex flex-row justify-center">
-        <p className="font-advent font-bold">&copy;Olmeiro_orozco 2023.</p>
+        <p className="font-advent font-bold">&copy; Olmeiro Orozco {new Date().getFullYear()}</p>
       </div>
       <div className="w-1/4 flex flex-row justify-center m-2">
         <a
