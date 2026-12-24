@@ -13,7 +13,11 @@ i18next.use(initReactI18next).init({
       translation: es
     }
   },
-  lng: localStorage.getItem('lng') || 'en'
+  lng: localStorage.getItem('lng') || 'es',
+  fallbackLng: 'es'
 })
 
 export default i18next
+
+document.documentElement.lang = i18next.language
+i18next.on('languageChanged', (lng) => { document.documentElement.lang = lng })

@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { FaTwitter, FaLinkedin, FaGithub } from 'react-icons/fa'
+import { FaLinkedin, FaGithub } from 'react-icons/fa'
 
 export const Footer = () => {
   const { t } = useTranslation()
@@ -9,7 +9,7 @@ export const Footer = () => {
         <p className=" font-advent font-semibold">{t('footer.portfolio')}</p>
       </div>
       <div className="w-1/4 flex flex-row justify-center">
-        <p className="font-advent font-bold">&copy;Olmeiro_orozco 2023.</p>
+        <p className="font-advent font-bold">&copy; Olmeiro Orozco {new Date().getFullYear()}</p>
       </div>
       <div className="w-1/4 flex flex-row justify-center m-2">
         <a
@@ -19,14 +19,6 @@ export const Footer = () => {
           className="w-8"
         >
           <FaLinkedin />
-        </a>
-        <a
-          href={'https://twitter.com/Olmeiro_orozco'}
-          target="_blank"
-          rel="noreferrer"
-          className="w-8"
-        >
-          <FaTwitter />
         </a>
         <a
           href={'https://github.com/olmeiro'}

@@ -8,19 +8,30 @@
     "portfolio": "Portfolio"
   },
   "home": {
-    "stack": "Technologies:",
-    "paragraph1": "Hi, I'm Olmeiro, a Javascript developer. Some of my strengths are productivity, commitment, and a strong sense of teamwork. I do my best to achieve the proposed goals.",
-    "paragraph2": "Every day, I put all my efforts into learning, and I'm always open to starting new projects to boost my career as a developer. Do not hesitate to contact me.",
-    "btnDownload": "Download CV"
+    "role": "AI Engineer · AI Agents, MCP and RAG on Azure",
+    "company": "AI Engineer at Dataknow since 2023",
+    "stack": "Technologies",
+    "paragraph1": "I design, deploy and run generative AI solutions in production for insurance, utilities, healthcare and banking companies. I build multi-agent systems with LangGraph, MCP servers and RAG architectures on Azure, and take them from proof of concept to production with CI/CD, infrastructure as code and observability.",
+    "paragraph2": "I hold a degree in Economics and a technology degree in Software Development, with a background in data engineering (Databricks, PySpark, ETL). If you have a generative AI or agents challenge, let's talk.",
+    "highlightsTitle": "Results",
+    "highlights": [
+      { "value": "1.2 M", "label": "monthly requests handled on WhatsApp by a multi-agent assistant I work on" },
+      { "value": "3", "label": "MCP servers giving AI agents access to an insurer's business knowledge" },
+      { "value": "14", "label": "AI and data projects since 2023, in Colombia, Peru and Ecuador" }
+    ],
+    "btnDownload": "Download CV",
+    "btnProjects": "See projects"
   },
   "projects": {
-    "title": "Projects:",
-    "cardDescription": "",
+    "title": "Projects",
+    "subtitle": "For confidentiality, professional projects describe the client by industry.",
+    "professional": "Professional",
+    "personal": "Personal",
     "technologies": "Technologies"
   },
   "contact": {
-    "title": "Let's work together",
-    "paragraph": "Let's build the future. If you want to reach out me call me or fill out the next form.",
+    "title": "Let's work together!",
+    "paragraph": "If you want to get in touch, write to me or fill out the form below.",
     "footer": "I hope to hear from you.",
     "name": "Name",
     "email": "Email",

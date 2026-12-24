@@ -8,19 +8,30 @@
     "portfolio": "Portafolio"
   },
   "home": {
-    "stack": "Technologies:",
-    "paragraph1": "Hola, soy Olmeiro, desarrollador Javascript. Algunos de mis puntos fuertes son la productividad, el compromiso y un fuerte sentido del trabajo en equipo. Doy lo mejor de mí para alcanzar  los objetivos propuestos en cada proyecto.",
-    "paragraph2": "A diario, pongo todo mi empeño en aprender, siempre estoy abierto a iniciar nuevos proyectos para impulsar mi carrera como Desarrollador. No dudes en ponerte en contacto conmigo.",
-    "btnDownload": "Descargar CV"
+    "role": "AI Engineer · Agentes de IA, MCP y RAG en Azure",
+    "company": "AI Engineer en Dataknow desde 2023",
+    "stack": "Tecnologías",
+    "paragraph1": "Diseño, despliego y opero soluciones de IA generativa en producción para empresas de seguros, servicios públicos, salud y banca. Construyo sistemas multiagente con LangGraph, servidores MCP y arquitecturas RAG sobre Azure, y los llevo de la prueba de concepto a producción con CI/CD, infraestructura como código y observabilidad.",
+    "paragraph2": "Soy economista y tecnólogo en Desarrollo de Software, con base en ingeniería de datos (Databricks, PySpark, ETL). Si tienes un reto con IA generativa o agentes, hablemos.",
+    "highlightsTitle": "Resultados",
+    "highlights": [
+      { "value": "1,2 M", "label": "solicitudes al mes atiende en WhatsApp un asistente multiagente en el que trabajo" },
+      { "value": "3", "label": "servidores MCP que dan a agentes de IA acceso al conocimiento de una aseguradora" },
+      { "value": "14", "label": "proyectos de IA y datos desde 2023, en Colombia, Perú y Ecuador" }
+    ],
+    "btnDownload": "Descargar CV",
+    "btnProjects": "Ver proyectos"
   },
   "projects": {
-    "title": "Proyectos:",
-    "cardDescription": "",
+    "title": "Proyectos",
+    "subtitle": "Por confidencialidad, en los proyectos profesionales el cliente se describe por su sector.",
+    "professional": "Profesional",
+    "personal": "Personal",
     "technologies": "Tecnologías"
   },
   "contact": {
-    "title": "Trabajemos juntos!",
-    "paragraph": "Construyamos el futuro. Si quieres ponerte en contacto conmigo llámame o rellena el siguiente formulario.",
+    "title": "¡Trabajemos juntos!",
+    "paragraph": "Si quieres ponerte en contacto conmigo, escríbeme o llena el siguiente formulario.",
     "footer": "Espero saber de ti.",
     "name": "Nombre",
     "email": "Correo electrónico",

@@ -32,9 +32,9 @@ export const NavBar = () => {
                   className="flex items-center py-5 px-2 text-gray-700 hover:text-gray-900"
                 >
                   <img
-                    className="rounded-md"
+                    className="h-10 w-auto"
                     src={olmeSVG}
-                    alt="olmeiro picture"
+                    alt="@olme"
                   />
                 </Link>
               </div>
