@@ -1,42 +1,98 @@
 {
-  "navbar": {
-    "tab1": "Home",
-    "tab2": "Projects",
-    "tab3": "Contact"
+  "nav": {
+    "chat": "Ask my CV",
+    "proyectos": "Projects",
+    "trayectoria": "Experience",
+    "stack": "Stack",
+    "contacto": "Contact",
+    "tema": "Toggle theme",
+    "idioma": "Español"
+  },
+  "hero": {
+    "etiqueta": "AI Engineer · Dataknow · Bogotá",
+    "rol": "AI agents, MCP and RAG on Azure",
+    "texto": "I design, deploy and run generative AI solutions in production for insurance, utilities, healthcare and banking companies. I take agents from proof of concept to production with CI/CD, infrastructure as code and observability.",
+    "preguntar": "Ask my CV",
+    "descargar": "Download CV"
+  },
+  "chat": {
+    "etiqueta": "Live demo",
+    "titulo": "Ask my CV",
+    "subtitulo": "An AI agent that answers questions about my experience. Ask anything about my profile.",
+    "bienvenida": "Hi 👋 I'm the assistant of Olmeiro's portfolio. Ask me about his experience, projects or stack.",
+    "sugerencias": [
+      "What's his experience with MCP?",
+      "What has he taken to production?",
+      "What did he build for insurance?",
+      "Which certifications does he have?"
+    ],
+    "placeholder": "Type your question…",
+    "enviar": "Send",
+    "pensando": "Thinking",
+    "consultando": "Checking",
+    "herramientas": {
+      "buscar_proyectos": "projects",
+      "ver_habilidades": "skills",
+      "ver_formacion": "education",
+      "ver_contacto": "contact"
+    },
+    "respondidoPor": "Answered by",
+    "reiniciar": "New conversation",
+    "aviso": "AI-generated answers based on my resume; they may contain mistakes.",
+    "limiteSesion": "You reached the question limit for this conversation. You can download my CV or write to me.",
+    "errores": {
+      "limite": "Too many questions in a row. Please try again in a few minutes.",
+      "sin_configurar": "The chat isn't set up yet. Meanwhile, you can download my CV.",
+      "proveedores": "The models aren't available right now. Try again later or download my CV.",
+      "entrada": "I couldn't process that message. Try rephrasing it.",
+      "red": "Couldn't reach the server. Please try again."
+    }
+  },
+  "comoFunciona": {
+    "titulo": "How it's built",
+    "texto": "A LangGraph JS agent running in a Vercel serverless function. The model decides which tool to query (projects, skills, education or contact) and writes the answer using only that data.",
+    "modelos": "It uses NVIDIA Nemotron and automatically falls back to Groq if it's unavailable.",
+    "codigo": "See the code"
+  },
+  "resultados": {
+    "etiqueta": "Results"
+  },
+  "proyectos": {
+    "etiqueta": "Projects",
+    "titulo": "What I've built",
+    "subtitulo": "For confidentiality, professional projects describe the client by industry.",
+    "profesionales": "Professional",
+    "personales": "Personal"
+  },
+  "trayectoria": {
+    "etiqueta": "Experience",
+    "titulo": "AI Engineer at Dataknow",
+    "periodo": "2023 – present",
+    "formacion": "Education and certifications"
+  },
+  "stack": {
+    "etiqueta": "Stack",
+    "titulo": "Technologies I work with"
+  },
+  "contacto": {
+    "etiqueta": "Contact",
+    "titulo": "Let's work together!",
+    "texto": "If you have a generative AI or agents challenge, write to me or fill out the form.",
+    "nombre": "Name",
+    "correo": "Email",
+    "telefono": "Phone number",
+    "mensaje": "Message",
+    "enviar": "Send",
+    "ok": "Thanks! I'll get back to you soon.",
+    "error": "Couldn't send it. Try again or email me.",
+    "validaciones": {
+      "nombre": "Enter your first and last name, letters only.",
+      "correo": "The email isn't valid.",
+      "telefono": "Enter a 10-digit number.",
+      "mensaje": "Write a message."
+    }
   },
   "footer": {
-    "portfolio": "Portfolio"
-  },
-  "home": {
-    "role": "AI Engineer · AI Agents, MCP and RAG on Azure",
-    "company": "AI Engineer at Dataknow since 2023",
-    "stack": "Technologies",
-    "paragraph1": "I design, deploy and run generative AI solutions in production for insurance, utilities, healthcare and banking companies. I build multi-agent systems with LangGraph, MCP servers and RAG architectures on Azure, and take them from proof of concept to production with CI/CD, infrastructure as code and observability.",
-    "paragraph2": "I hold a degree in Economics and a technology degree in Software Development, with a background in data engineering (Databricks, PySpark, ETL). If you have a generative AI or agents challenge, let's talk.",
-    "highlightsTitle": "Results",
-    "highlights": [
-      { "value": "1.2 M", "label": "monthly requests handled on WhatsApp by a multi-agent assistant I work on" },
-      { "value": "3", "label": "MCP servers giving AI agents access to an insurer's business knowledge" },
-      { "value": "14", "label": "AI and data projects since 2023, in Colombia, Peru and Ecuador" }
-    ],
-    "btnDownload": "Download CV",
-    "btnProjects": "See projects"
-  },
-  "projects": {
-    "title": "Projects",
-    "subtitle": "For confidentiality, professional projects describe the client by industry.",
-    "professional": "Professional",
-    "personal": "Personal",
-    "technologies": "Technologies"
-  },
-  "contact": {
-    "title": "Let's work together!",
-    "paragraph": "If you want to get in touch, write to me or fill out the form below.",
-    "footer": "I hope to hear from you.",
-    "name": "Name",
-    "email": "Email",
-    "phone": "Phone number",
-    "message": "Message",
-    "btnForm": "Send"
+    "hecho": "Built with React, Tailwind, LangGraph JS and Vercel."
   }
 }
